@@ -1,0 +1,13 @@
+name: On PR Approval
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  debug:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump context
+        uses: Raven-Actions/debugger@v1
