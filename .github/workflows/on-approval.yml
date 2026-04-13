@@ -1,15 +1,17 @@
-name: On PR Approval
+name: trigger
 
 on:
   pull_request_review:
-    types: [submitted]
+    types:
+      - submitted
+
+permissions: {}
 
 jobs:
-  debug:
-    if: github.event.review.state == 'approved'
-    runs-on: ubuntu-latest
+  check:
+    if: >
+      github.repository_owner == 'SecretQuebecBashing' &&
+      (github.event_name == 'pull_request_review' && github.event.review.state == 'approved')
+    runs-on: ubuntu-24.04
     steps:
-      - name: Dump github context
-        env:
-          GITHUB_CONTEXT: ${{ toJSON(github) }}
-        run: echo "$GITHUB_CONTEXT"
+      - run: echo "Test"

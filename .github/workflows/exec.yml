@@ -1,0 +1,20 @@
+name: exec
+
+on:
+  workflow_run:
+    workflows:
+      - trigger
+    types:
+      - completed
+
+jobs:
+  status-check:
+    runs-on: ubuntu-24.04
+    if: >
+      github.repository_owner == 'SecretQuebecBashing' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.event, 'pull_request')
+    permissions:
+      contents: read
+    steps:
+      - run: echo "triggered"
